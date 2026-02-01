@@ -1,0 +1,650 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bang Iz Order via WhatsApp</title>
+
+  <!-- SEO -->
+  <meta name="description" content="BangIz — Makanan Enak, Order Cepat! Pesan makanan favoritmu langsung via WhatsApp." />
+  <meta name="theme-color" content="#0b1220" />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+  <!-- Background Decorations -->
+  <div class="bg-orb orb-1"></div>
+  <div class="bg-orb orb-2"></div>
+  <div class="bg-grid"></div>
+
+  <!-- Toast Container -->
+  <div id="toastContainer" class="toast-container" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- Back To Top -->
+  <button id="backToTop" class="back-to-top" aria-label="Kembali ke atas">
+    <i class="fa-solid fa-arrow-up"></i>
+  </button>
+
+  <!-- Navbar -->
+  <header class="navbar-wrap">
+    <nav class="navbar glass">
+      <a href="#home" class="logo">
+  <img src="assets/logo.png" alt="BangIz Logo" class="logo-img">
+  <span>BangIz</span>
+</a>
+
+
+      <div class="nav-links" id="navLinks">
+        <a class="nav-link active" href="#home">Home</a>
+        <a class="nav-link" href="#menu">Menu</a>
+        <a class="nav-link" href="#promo">Promo</a>
+        <a class="nav-link" href="#reviews">Reviews</a>
+        <a class="nav-link" href="#faq">FAQ</a>
+        <a class="nav-link" href="#contact">Contact</a>
+      </div>
+
+      <div class="nav-actions">
+        <div class="search-wrap">
+          <i class="fa-solid fa-magnifying-glass"></i>
+          <input id="searchInput" type="text" placeholder="Cari menu..." autocomplete="off" />
+          <button id="clearSearch" class="icon-btn subtle" aria-label="Hapus pencarian">
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+        </div>
+
+        <button id="themeToggle" class="icon-btn" aria-label="Toggle Dark/Light Mode" title="Toggle Mode">
+          <i class="fa-solid fa-moon"></i>
+        </button>
+
+        <button id="cartBtn" class="icon-btn cart-btn" aria-label="Buka Keranjang" title="Keranjang">
+          <i class="fa-solid fa-bag-shopping"></i>
+          <span id="cartCount" class="badge">0</span>
+        </button>
+
+        <button id="hamburger" class="icon-btn hamburger" aria-label="Menu">
+          <i class="fa-solid fa-bars"></i>
+        </button>
+      </div>
+    </nav>
+
+    <!-- Mobile Menu Drawer -->
+    <div id="mobileMenu" class="mobile-menu glass">
+      <a class="mobile-link" href="#home">Home</a>
+      <a class="mobile-link" href="#menu">Menu</a>
+      <a class="mobile-link" href="#promo">Promo</a>
+      <a class="mobile-link" href="#reviews">Reviews</a>
+      <a class="mobile-link" href="#faq">FAQ</a>
+      <a class="mobile-link" href="#contact">Contact</a>
+      <div class="mobile-menu-footer">
+        <button id="mobileOrderWA" class="btn btn-primary w-full">
+          <i class="fa-brands fa-whatsapp"></i>
+          Order via WhatsApp
+        </button>
+      </div>
+    </div>
+
+    <div id="overlay" class="overlay"></div>
+  </header>
+
+  <!-- Main -->
+  <main>
+    <!-- Hero -->
+    <section id="home" class="section hero">
+      <div class="container hero-grid">
+        <div class="hero-left reveal">
+          <div class="pill">
+            <i class="fa-solid fa-bolt"></i>
+            <span>Order cepat • Tanpa ribet • Langsung WhatsApp</span>
+          </div>
+
+          <h1 class="hero-title">
+            BangIz — <span class="grad-text">Makanan Enak</span>, Order Cepat!
+          </h1>
+
+          <p class="hero-subtitle">
+            Pesan makanan favoritmu langsung via WhatsApp. Praktis, cepat, dan siap bikin ketagihan 😋
+          </p>
+
+          <div class="typing-wrap">
+            <span class="typing-label">BangIz itu:</span>
+            <span id="typingText" class="typing-text"></span>
+            <span class="typing-caret">|</span>
+          </div>
+
+          <div class="hero-cta">
+            <a href="#menu" class="btn btn-primary">
+              <i class="fa-solid fa-utensils"></i>
+              Lihat Menu
+            </a>
+            <button id="heroOrderWA" class="btn btn-outline">
+              <i class="fa-brands fa-whatsapp"></i>
+              Order via WhatsApp
+            </button>
+          </div>
+
+          <div class="hero-stats">
+            <div class="stat-card glass">
+              <div class="stat-icon">
+                <i class="fa-solid fa-star"></i>
+              </div>
+              <div>
+                <div class="stat-title">Rating</div>
+                <div class="stat-value">4.8/5</div>
+              </div>
+            </div>
+            <div class="stat-card glass">
+              <div class="stat-icon">
+                <i class="fa-solid fa-fire"></i>
+              </div>
+              <div>
+                <div class="stat-title">Favorit Pedas</div>
+                <div class="stat-value">Best Choice</div>
+              </div>
+            </div>
+            <div class="stat-card glass">
+              <div class="stat-icon">
+                <i class="fa-solid fa-truck-fast"></i>
+              </div>
+              <div>
+                <div class="stat-title">Fast Order</div>
+                <div class="stat-value">WA Ready</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-right reveal">
+          <div class="hero-image-card glass">
+            <div class="hero-image">
+              <!-- Placeholder Image -->
+              <img
+                src="assets/section.jpeg"
+                alt="BangIz Food"
+                loading="lazy"
+              />
+              <div class="hero-image-overlay"></div>
+            </div>
+
+            <div class="hero-floating glass">
+              <div class="float-icon">
+                <i class="fa-solid fa-crown"></i>
+              </div>
+              <div class="float-text">
+                <div class="float-title">Premium Taste</div>
+                <div class="float-sub">Pedas • Enak • Juicy</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Promo -->
+    <section id="promo" class="section">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <h2 class="section-title">Promo BangIz 🔥</h2>
+            <p class="section-subtitle">Ambil promo sebelum habis! Timer otomatis jalan.</p>
+          </div>
+          <div class="promo-timer glass">
+            <div class="timer-label">
+              <i class="fa-regular fa-clock"></i>
+              <span>Promo berakhir dalam:</span>
+            </div>
+            <div id="countdown" class="timer-value">00:00:00</div>
+          </div>
+        </div>
+
+        <div class="promo-grid">
+          <article class="promo-card glass reveal">
+            <div class="promo-badge best">Best Seller</div>
+            <h3>Paket Nasi Kuning </h3>
+            <p>Nasi kuning dan Telur dadar sepaket</p>
+            <div class="promo-meta">
+              <span class="chip"><i class="fa-solid fa-fire"></i> Paket</span>
+              <span class="chip"><i class="fa-solid fa-bolt"></i> Cepat</span>
+            </div>
+            <button class="btn btn-primary promo-cta" data-scroll="#menu">
+              <i class="fa-solid fa-cart-shopping"></i>
+              Lihat Menu
+            </button>
+          </article>
+
+          <article class="promo-card glass reveal">
+            <div class="promo-badge hot">Hot Deal</div>
+            <h3>Paket nasi + ayam </h3>
+            <p>Sate taichan lebih juicy + saus spesial BangIz</p>
+            <div class="promo-meta">
+              <span class="chip"><i class="fa-solid fa-star"></i> Favorit</span>
+              <span class="chip"><i class="fa-solid fa-crown"></i> Paket</span>
+            </div>
+            <button class="btn btn-outline promo-cta" id="promoOrderWA">
+              <i class="fa-brands fa-whatsapp"></i>
+              Order Sekarang
+            </button>
+          </article>
+
+          <article class="promo-card glass reveal">
+            <div class="promo-badge best">Best Seller</div>
+            <h3>Paket Tape + Uli</h3>
+            <p>Tape uli terenak , makanan tradisional</p>
+            <div class="promo-meta">
+              <span class="chip"><i class="fa-solid fa-fire"></i> Parcel</span>
+              <span class="chip"><i class="fa-solid fa-heart"></i> Recommended</span>
+            </div>
+            <button class="btn btn-primary promo-cta" data-scroll="#menu">
+              <i class="fa-solid fa-utensils"></i>
+              Pilih Menu
+            </button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Menu / Products -->
+    <section id="menu" class="section">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <h2 class="section-title">Menu BangIz 🍽️</h2>
+            <p class="section-subtitle">Pilih makanan favoritmu. Klik Quick View untuk detail & beli cepat.</p>
+          </div>
+
+          <div class="controls">
+            <div class="filter-group glass">
+              <button class="filter-btn active" data-filter="All">All</button>
+              <button class="filter-btn" data-filter="Pedas">Pedas</button>
+              <button class="filter-btn" data-filter="Favorit">Favorit</button>
+              <button class="filter-btn" data-filter="Paket">Paket</button>
+              <button class="filter-btn" data-filter="Manis">Manis</button>
+              <button class="filter-btn" data-filter="Best Seller">Best Seller</button>
+            </div>
+
+            <div class="sort-group glass">
+              <i class="fa-solid fa-arrow-up-wide-short"></i>
+              <select id="sortSelect" aria-label="Sort Produk">
+                <option value="default">Sort</option>
+                <option value="low">Termurah</option>
+                <option value="high">Termahal</option>
+                <option value="rating">Rating Tertinggi</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <!-- Skeleton Loading -->
+        <div id="skeletonGrid" class="products-grid">
+          <div class="skeleton-card glass"></div>
+          <div class="skeleton-card glass"></div>
+          <div class="skeleton-card glass"></div>
+          <div class="skeleton-card glass"></div>
+          <div class="skeleton-card glass"></div>
+          <div class="skeleton-card glass"></div>
+          <div class="skeleton-card glass"></div>
+        </div>
+
+        <!-- Products Grid -->
+        <div id="productsGrid" class="products-grid hidden"></div>
+
+        <div class="center mt-24 reveal">
+          <button id="loadMoreBtn" class="btn btn-outline">
+            <i class="fa-solid fa-plus"></i>
+            Load More
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Reviews -->
+    <section id="reviews" class="section">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <h2 class="section-title">Reviews ⭐</h2>
+            <p class="section-subtitle">Testimoni real pelanggan BangIz. Auto slide carousel.</p>
+          </div>
+
+          <div class="review-controls glass">
+            <button id="prevReview" class="icon-btn subtle" aria-label="Sebelumnya">
+              <i class="fa-solid fa-chevron-left"></i>
+            </button>
+            <button id="nextReview" class="icon-btn subtle" aria-label="Berikutnya">
+              <i class="fa-solid fa-chevron-right"></i>
+            </button>
+          </div>
+        </div>
+
+        <div class="reviews-wrap reveal">
+          <div id="reviewsTrack" class="reviews-track"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq" class="section">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <h2 class="section-title">FAQ ❓</h2>
+            <p class="section-subtitle">Pertanyaan yang sering ditanyakan.</p>
+          </div>
+        </div>
+
+        <div class="faq-list reveal">
+          <div class="faq-item glass">
+            <button class="faq-q" type="button">
+              <span>Jam operasional</span>
+              <i class="fa-solid fa-chevron-down"></i>
+            </button>
+            <div class="faq-a">
+              <p>Kami buka setiap hari, Order via WhatsApp bisa kapan aja.</p>
+            </div>
+          </div>
+
+          <div class="faq-item glass">
+            <button class="faq-q" type="button">
+              <span>Cara order via WhatsApp</span>
+              <i class="fa-solid fa-chevron-down"></i>
+            </button>
+            <div class="faq-a">
+              <p>Pilih menu → tambah ke cart → checkout → isi data → klik <b>Kirim Pesanan via WhatsApp</b>. Pesan otomatis tersusun rapi.</p>
+            </div>
+          </div>
+
+          <div class="faq-item glass">
+            <button class="faq-q" type="button">
+              <span>Terenak?</span>
+              <i class="fa-solid fa-chevron-down"></i>
+            </button>
+            <div class="faq-a">
+              <p>Ya makanan kita yg pastti dan jelas terbukti enak</p>
+            </div>
+          </div>
+
+          <div class="faq-item glass">
+            <button class="faq-q" type="button">
+              <span>Bisa request level pedas?</span>
+              <i class="fa-solid fa-chevron-down"></i>
+            </button>
+            <div class="faq-a">
+              <p>Bisa banget untuk ayam geprek dan mie gledek🔥 Tambahkan catatan saat checkout (misal: <b>level 1–5</b>).</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact" class="section">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <h2 class="section-title">Contact BangIz 📩</h2>
+            <p class="section-subtitle">Mau tanya dulu? Kirim pesan via WhatsApp.</p>
+          </div>
+        </div>
+
+        <div class="contact-grid">
+          <form id="contactForm" class="contact-card glass reveal">
+            <div class="form-row">
+              <label>Nama</label>
+              <input id="contactName" type="text" placeholder="Nama kamu" required />
+            </div>
+            <div class="form-row">
+              <label>No. HP</label>
+              <input id="contactPhone" type="tel" placeholder="08xxxx / 62xxxx" required />
+            </div>
+            <div class="form-row">
+              <label>Pesan</label>
+              <textarea id="contactMessage" rows="4" placeholder="Tulis pesan kamu..." required></textarea>
+            </div>
+
+            <button type="submit" class="btn btn-primary w-full">
+              <i class="fa-brands fa-whatsapp"></i>
+              Send via WhatsApp
+            </button>
+
+            <p class="form-hint">
+              Dengan mengirim, kamu setuju pesan dikirim lewat WhatsApp.
+            </p>
+          </form>
+
+          <div class="social-card glass reveal">
+            <h3>Follow BangIz</h3>
+            <p class="muted">Biar gak ketinggalan promo & menu baru.</p>
+
+            <div class="social-links">
+              <a class="social-link" href="https://wa.me/6287882252002" id="socialWA" aria-label="WhatsApp">
+                <i class="fa-brands fa-whatsapp"></i>
+                WhatsApp
+              </a>
+              <a class="social-link" href="#" aria-label="Instagram">
+                <i class="fa-brands fa-instagram"></i>
+                Instagram
+              </a>
+              <a class="social-link" href="#" aria-label="TikTok">
+                <i class="fa-brands fa-tiktok"></i>
+                TikTok
+              </a>
+            </div>
+
+            <div class="mini-note">
+              <i class="fa-solid fa-shield-heart"></i>
+              <span>Fast response & premium service.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+<footer class="footer">
+  <div class="container footer-grid">
+
+    <div class="footer-brand">
+      <div class="brand-logo">BangIz</div>
+      <p class="muted">Makanan enak, order cepat. Langsung WhatsApp.</p>
+    </div>
+
+    <div class="footer-links">
+      <strong class="footer-title">Menu</strong>
+      <a href="#home">Home</a>
+      <a href="#menu">Menu</a>
+      <a href="#promo">Promo</a>
+      <a href="#reviews">Reviews</a>
+      <a href="#faq">FAQ</a>
+      <a href="#contact">Contact</a>
+    </div>
+
+    <div class="footer-pay">
+      <strong class="footer-title">Payments</strong>
+      <div class="pay-icons">
+  <span class="pay-badge dana">DANA</span>
+  <span class="pay-badge bca">BCA</span>
+  <span class="pay-badge shopeepay">ShopeePay</span>
+  <span class="pay-badge ovo">OVO</span>
+  <span class="pay-badge gopay">GoPay</span>
+  <span class="pay-badge cod">COD</span>
+</div>
+
+    </div>
+
+  </div>
+
+  <div class="container footer-copy">
+    <p>© <span id="year"></span> BangIz. All rights reserved.</p>
+  </div>
+</footer>
+
+
+  <!-- Product Quick View Modal -->
+  <div id="productModal" class="modal">
+    <div class="modal-card glass">
+      <button id="closeProductModal" class="icon-btn modal-close" aria-label="Tutup Modal">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+
+      <div class="modal-body">
+        <div class="modal-image">
+          <img id="modalImg" src="" alt="Product Image" />
+        </div>
+
+        <div class="modal-info">
+          <div class="modal-top">
+            <div class="modal-badges">
+              <span id="modalCategory" class="chip"></span>
+              <span id="modalTag" class="chip chip-soft"></span>
+            </div>
+            <h3 id="modalName" class="modal-title"></h3>
+            <p id="modalDesc" class="muted"></p>
+
+            <div class="modal-rating">
+              <div id="modalStars" class="stars"></div>
+              <span id="modalRatingText" class="muted"></span>
+            </div>
+
+            <div class="modal-price">
+              <span>Harga</span>
+              <strong id="modalPrice"></strong>
+            </div>
+          </div>
+
+          <div class="modal-features glass">
+            <div class="features-title">
+              <i class="fa-solid fa-list-check"></i>
+              <span>Ingredients / Features</span>
+            </div>
+            <ul id="modalFeatures"></ul>
+          </div>
+
+          <div class="modal-actions">
+            <div class="qty-control glass">
+              <button id="qtyMinus" class="icon-btn subtle" aria-label="Kurangi jumlah">
+                <i class="fa-solid fa-minus"></i>
+              </button>
+              <span id="qtyValue">1</span>
+              <button id="qtyPlus" class="icon-btn subtle" aria-label="Tambah jumlah">
+                <i class="fa-solid fa-plus"></i>
+              </button>
+            </div>
+
+            <button id="modalAddToCart" class="btn btn-primary">
+              <i class="fa-solid fa-cart-plus"></i>
+              Add to Cart
+            </button>
+
+            <button id="modalBuyNow" class="btn btn-outline">
+              <i class="fa-brands fa-whatsapp"></i>
+              Buy via WhatsApp
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Cart Drawer -->
+  <aside id="cartDrawer" class="cart-drawer">
+    <div class="cart-header glass">
+      <div class="cart-title">
+        <i class="fa-solid fa-bag-shopping"></i>
+        <div>
+          <h3>Keranjang</h3>
+          <p class="muted"><span id="cartItemsCount">0</span> item</p>
+        </div>
+      </div>
+      <button id="closeCart" class="icon-btn subtle" aria-label="Tutup Keranjang">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+    </div>
+
+    <div id="cartItems" class="cart-items"></div>
+
+    <div class="cart-footer glass">
+      <div class="cart-summary">
+        <div class="sum-row">
+          <span>Subtotal</span>
+          <strong id="subtotalText">Rp0</strong>
+        </div>
+        <div class="sum-row muted">
+          <span>Admin fee</span>
+          <strong id="adminFeeText">Rp0</strong>
+        </div>
+        <div class="sum-row total">
+          <span>Total</span>
+          <strong id="totalText">Rp0</strong>
+        </div>
+      </div>
+
+      <button id="checkoutBtn" class="btn btn-primary w-full">
+        <i class="fa-brands fa-whatsapp"></i>
+        Pesan via WhatsApp
+      </button>
+    </div>
+  </aside>
+
+  <!-- Checkout Modal -->
+  <div id="checkoutModal" class="modal">
+    <div class="modal-card glass checkout-card">
+      <button id="closeCheckoutModal" class="icon-btn modal-close" aria-label="Tutup Checkout">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+
+      <div class="checkout-head">
+        <h3>Checkout via WhatsApp</h3>
+        <p class="muted">Isi data di bawah, lalu kirim pesanan otomatis.</p>
+      </div>
+
+      <form id="checkoutForm" class="checkout-form">
+        <div class="form-row">
+          <label>Nama</label>
+          <input id="coName" type="text" placeholder="Nama penerima" required />
+        </div>
+
+        <div class="form-row">
+          <label>Alamat</label>
+          <textarea id="coAddress" rows="3" placeholder="Alamat lengkap pengiriman" required></textarea>
+        </div>
+
+        <div class="form-row">
+          <label>Catatan (optional)</label>
+          <input id="coNote" type="text" placeholder="Misal: level pedas 3, tanpa bawang" />
+        </div>
+
+        <div class="form-row">
+          <label>Metode pembayaran</label>
+          <select id="coPayment" required>
+            <option value="">Pilih pembayaran</option>
+            <option value="COD">COD</option>
+            <option value="Transfer">Transfer</option>
+          </select>
+        </div>
+
+        <button type="submit" class="btn btn-primary w-full">
+          <i class="fa-brands fa-whatsapp"></i>
+          Kirim Pesanan via WhatsApp
+        </button>
+
+        <p class="form-hint">
+          Pastikan data benar agar order cepat diproses.
+        </p>
+      </form>
+    </div>
+  </div>
+
+  <!-- JS -->
+  <script src="script.js"></script>
+</body>
+</html>
